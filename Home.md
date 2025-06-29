@@ -1,5 +1,5 @@
 # 磨坊
-[拉磨预览](https://commlist.remin.cc/)
+[拉磨成品预览](https://commlist.remin.cc/)
 
 # FF14DataBase
 
@@ -25,9 +25,10 @@
 
 ```
 
-ISO C++17 标准 (/std:c++17)
+## 本项目所采用的语言标准与平台
+C++ 编译标准：ISO C++17（编译参数 /std:c++17）
 
-ISO C17 (2018)标准 (/std:c17)
+C 编译标准：ISO C17 (2018)（编译参数 /std:c17）
 
 .NET 6.0
 
