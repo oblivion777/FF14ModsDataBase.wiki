@@ -1,1 +1,3 @@
-Welcome to the FF14DataBase wiki!
+# 磨坊
+## More Preview
+https://commlist.remin.cc/
