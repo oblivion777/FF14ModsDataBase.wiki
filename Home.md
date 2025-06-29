@@ -87,5 +87,153 @@ MySQL 8.0
 
 ![_(:з」∠)_](https://blog.voids.cc/[BBC2C8AC]/%E5%8F%8C%E7%8C%AB%E7%8C%AB.jpg)
 
+# FileMD5Thread 模块文档
 
+## 模块概述
 
+`FileMD5Thread` 是一个多线程处理模块，用于读取文件路径列表，计算每个文件的 MD5 值，并根据文件类型分类写入到 MySQL 数据库中的不同表中。它支持 MOD 文件、图片文件及其他文件类型。
+
+---
+
+## 构造函数
+
+```cpp
+FileMD5Thread(char* listFile, char* outMD5File);
+```
+
+* `listFile`：包含待处理文件路径的文本文件
+* `outMD5File`：用于输出日志的文本文件路径
+
+---
+
+## 公共成员函数
+
+### `int run(sql::mysql::MySQL_Driver* driver);`
+
+执行多线程处理流程：
+
+* 读取文件路径列表
+* 多线程计算 MD5 并写入数据库
+* 输出处理日志与错误数
+
+### `int fileMD5SumToMySQL(sql::mysql::MySQL_Driver* driver);`
+
+线程执行函数，执行实际的读取、计算、分类、写入 MySQL 的流程。
+
+---
+
+## 私有辅助函数
+
+### `void openIoFile();`
+
+打开输入和输出文件，抛出异常表示失败。
+
+### `void closeIoFile();`
+
+关闭输入输出文件流。
+
+### `void endResetZero(char* str, int strSize);`
+
+将指定的 `char*` 字符串清零。
+
+### `void endResetZero(wchar_t* str, int strSize);`
+
+将指定的 `wchar_t*` 字符串清零。
+
+### `std::string timeTag(tm* ltm);`
+
+生成一个时间戳字符串用于数据库记录主键，包含时间与微小计数器。
+
+### `void initializeFileTypeMap();`
+
+初始化文件扩展名与 `FileType` 的映射表。
+
+### `bool releaseFileTypeMap();`
+
+释放文件类型映射表（设为 `nullptr`）。
+
+### `FileType bpFileType(char* fileName);`
+
+根据文件名后缀判断文件类型，返回 `MOD`、`PICTURE` 或 `OTHER`。
+
+---
+
+## 枚举类型
+
+```cpp
+enum class FileType {
+    MOD,
+    PICTURE,
+    OTHER
+};
+```
+
+表示文件类型，用于决定写入哪个表。
+
+---
+
+## 数据库表说明
+
+* 表名 `mods`：MOD 文件
+* 表名 `preview_pics`：图片文件
+* 表名 `other`：其他未分类文件
+
+写入字段：
+
+* `id`：使用时间戳生成，唯一
+* `filename`：文件名
+* `path`：文件所在路径
+* `md5` / `pic_md5`：文件内容 MD5
+* `path_md5`：路径与文件名的二次 MD5（MOD 文件）
+
+---
+
+## 成员变量（静态）
+
+```cpp
+static int errors;                    // 错误计数
+static unsigned int timeCount;       // 时间戳计数器
+static time_t now;                   // 当前时间缓存
+static std::mutex logLock;           // 日志锁
+static std::mutex timeTagLock;       // 时间戳生成锁
+static std::unique_ptr<std::map<std::string, FileType>> pFileTypeMap; // 文件类型映射表
+```
+
+---
+
+## 依赖组件
+
+* MySQL C++ Connector（`sql::mysql::MySQL_Driver`）
+* 外部模块：
+
+  * `AlterMySQL::connect(driver)`：建立数据库连接
+  * `StrConvertor::utf8ToUnicode()`：UTF-8 转宽字符
+  * `StrConvertor::cutStr()`：路径拆分
+  * `getFileMD5W()`：计算文件 MD5（宽字符路径）
+  * `md5::digestString()`：计算 MD5 字符串摘要
+
+---
+
+## 注意事项
+
+* 多线程通过 `std::mutex` 保护 SQL 与日志操作
+* 异常处理机制用于防止中断处理流程
+* 文件类型分类通过文件后缀判断
+
+---
+
+## 返回值
+
+* `run()` 和 `fileMD5SumToMySQL()` 最终返回处理中的错误数量
+* 返回 `-404` 表示线程创建失败
+
+---
+
+## 示例使用
+
+```cpp
+FileMD5Thread task("file_list.txt", "log.txt");
+task.run(sql::mysql::get_mysql_driver_instance());
+```
+
+---
