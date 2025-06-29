@@ -1,2 +1,2 @@
 # 磨坊
-https://commlist.remin.cc/
+[拉磨预览](https://commlist.remin.cc/)
