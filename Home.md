@@ -1,25 +1,6 @@
 # FF14ModsDataBase Wiki
 
-```
-        *                           *         *
-                       *                .
-
-*
-          |\___/|
-          )     (             .              '
-         =\     /=
-           )===(       *
-          /     \
-          |     |
-         /       \
-         \       /
-  _/\_/\_/\__  _/_/\_/\_/\_/\_/\_/\_/\_/\_/\_
-  |  |  |  |( (  |  |  |  |  |  |  |  |  |  |
-  |  |  |  | ) ) |  |  |  |  |  |  |  |  |  |
-  |  |  |  |(_(  |  |  |  |  |  |  |  |  |  |     asciiart.cc
-  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-```
+![_(:з」∠)_](https://blog.voids.cc/[BBC2C8AC]/%E5%8F%8C%E7%8C%AB%E7%8C%AB.jpg)
 
 # 磨坊Mod数据库项目预览
 [拉磨项目预览](https://commlist.remin.cc/)
@@ -86,8 +67,6 @@ MySQL 8.0
 性能显著提升（包括 GC、JIT、Startup 优化）
 
 长期支持（LTS）保障项目生命周期
-
-![_(:з」∠)_](https://blog.voids.cc/[BBC2C8AC]/%E5%8F%8C%E7%8C%AB%E7%8C%AB.jpg)
 
 # FileMD5Thread 模块文档
 
