@@ -21,7 +21,7 @@
   |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 ```
 
-# [磨坊Mod数据库项目预览](https://commlist.remin.cc/)
+# [磨坊Mod数据库拉磨项目预览](https://commlist.remin.cc/)
 [拉磨项目预览](https://commlist.remin.cc/)
 
 [FileMD5Thread 模块文档](https://github.com/oblivion777/FF14ModsDataBase/wiki#filemd5thread-%E6%A8%A1%E5%9D%97%E6%96%87%E6%A1%A3)
