@@ -24,7 +24,7 @@
 # [磨坊Mod数据库拉磨项目预览](https://commlist.remin.cc/)
 [拉磨项目预览](https://commlist.remin.cc/)
 
-[FileMD5Thread 模块文档](https://github.com/oblivion777/FF14ModsDataBase/wiki#filemd5thread-%E6%A8%A1%E5%9D%97%E6%96%87%E6%A1%A3)
+[FileMD5Thread](https://github.com/oblivion777/FF14ModsDataBase/wiki#filemd5thread-%E6%A8%A1%E5%9D%97%E6%96%87%E6%A1%A3)
 
 # 项目所用语言标准与平台说明
 本项目采用现代化开发工具与语言标准，以提升代码的可维护性、性能表现与跨平台适配能力。
@@ -87,7 +87,7 @@ MySQL 8.0
 
 长期支持（LTS）保障项目生命周期
 
-# FileMD5Thread 模块文档
+# FileMD5Thread
 
 ## 模块概述
 
